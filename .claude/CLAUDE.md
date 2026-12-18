@@ -78,7 +78,7 @@ Run order: `duckdb_insert.R` (sources the others) → Evidence `npm run sources`
 
 **`bottom_line` table:**
 - Only rows with `status == "Gefactureerd"` (invoiced).
-- Hardcoded hourly rates per end client (`uurtarief`): KLM=85, RVIG=95, RVIG verl=100, DT&V=100.
+- Hourly rate per end client (`uurtarief`) is read from env vars via `Sys.getenv("<klant>_uurtarief")` — never hardcode rates in code or docs.
 - `factuurbedrag = uren * uurtarief`.
 
 ---
